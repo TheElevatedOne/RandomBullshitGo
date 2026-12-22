@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>RandomBullshitGo</AssemblyName>
+    <RootNamespace>RandomBullshitGo</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <DebugType>portable</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Version>0.4.0</Version>
+  </PropertyGroup>
+
+  <!--
+    Reference paths. Override on the command line / via the Makefile, e.g.
+      dotnet build -p:RoR2Dir="/path/to/Risk of Rain 2" -p:ProfileDir="/path/to/r2modman/profile"
+    The profile's MMHOOK_RoR2.dll must have been regenerated for the current game version
+    (launch the game once with that profile), otherwise the hooks won't exist in it.
+  -->
+  <PropertyGroup>
+    <RoR2Dir Condition="'$(RoR2Dir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Risk of Rain 2</RoR2Dir>
+    <ProfileDir Condition="'$(ProfileDir)' == ''">$(HOME)/.config/r2modmanPlus-local/RiskOfRain2/profiles/Hallowed Ready</ProfileDir>
+    <ManagedDir>$(RoR2Dir)/Risk of Rain 2_Data/Managed</ManagedDir>
+    <BepInExCoreDir>$(ProfileDir)/BepInEx/core</BepInExCoreDir>
+    <MMHookDir>$(ProfileDir)/BepInEx/plugins/MMHOOK</MMHookDir>
+    <RiskOfOptionsDll Condition="'$(RiskOfOptionsDll)' == ''">$(ProfileDir)/BepInEx/plugins/Rune580-Risk_Of_Options/RiskOfOptions/RiskOfOptions.dll</RiskOfOptionsDll>
+    <R2ApiDir>$(ProfileDir)/BepInEx/plugins</R2ApiDir>
+    <QualityDll Condition="'$(QualityDll)' == ''">$(ProfileDir)/BepInEx/plugins/Goorakh-Quality/Quality/ItemQualities.dll</QualityDll>
+    <LookingGlassDll Condition="'$(LookingGlassDll)' == ''">$(ProfileDir)/BepInEx/plugins/DropPod-LookingGlass/LookingGlass/LookingGlass.dll</LookingGlassDll>
+    <ProperSaveDll Condition="'$(ProperSaveDll)' == ''">$(ProfileDir)/BepInEx/plugins/KingEnderBrine-ProperSave/ProperSave/ProperSave.dll</ProperSaveDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="bin/**;obj/**;dist/**;tests/**" />
+    <EmbeddedResource Include="assets/*.png" LogicalName="RandomBullshitGo.assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(BepInExCoreDir)/BepInEx.dll" Private="false" />
+    <Reference Include="MonoMod.RuntimeDetour" HintPath="$(BepInExCoreDir)/MonoMod.RuntimeDetour.dll" Private="false" />
+    <Reference Include="MonoMod.Utils" HintPath="$(BepInExCoreDir)/MonoMod.Utils.dll" Private="false" />
+    <Reference Include="MMHOOK_RoR2" HintPath="$(MMHookDir)/MMHOOK_RoR2.dll" Private="false" />
+    <Reference Include="R2API.Core" HintPath="$(R2ApiDir)/RiskofThunder-R2API_Core/R2API.Core/R2API.Core.dll" Private="false" />
+    <Reference Include="R2API.ContentManagement" HintPath="$(R2ApiDir)/RiskofThunder-R2API_ContentManagement/R2API.ContentManagement/R2API.ContentManagement.dll" Private="false" />
+    <Reference Include="R2API.Items" HintPath="$(R2ApiDir)/RiskofThunder-R2API_Items/R2API.Items/R2API.Items.dll" Private="false" />
+    <Reference Include="R2API.Language" HintPath="$(R2ApiDir)/RiskofThunder-R2API_Language/R2API.Language/R2API.Language.dll" Private="false" />
+    <Reference Include="RiskOfOptions" HintPath="$(RiskOfOptionsDll)" Private="false" />
+    <Reference Include="ProperSave" HintPath="$(ProperSaveDll)" Private="false" />
+    <Reference Include="ItemQualities" HintPath="$(QualityDll)" Private="false" />
+    <Reference Include="LookingGlass" HintPath="$(LookingGlassDll)" Private="false" />
+    <Reference Include="RoR2" HintPath="$(ManagedDir)/RoR2.dll" Private="false" />
+    <Reference Include="LegacyResourcesAPI" HintPath="$(ManagedDir)/LegacyResourcesAPI.dll" Private="false" />
+    <Reference Include="Unity.Addressables" HintPath="$(ManagedDir)/Unity.Addressables.dll" Private="false" />
+    <Reference Include="HGUnityUtils" HintPath="$(ManagedDir)/HGUnityUtils.dll" Private="false" />
+    <Reference Include="HGCSharpUtils" HintPath="$(ManagedDir)/HGCSharpUtils.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(ManagedDir)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(ManagedDir)/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(ManagedDir)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(ManagedDir)/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="com.unity.multiplayer-hlapi.Runtime" HintPath="$(ManagedDir)/com.unity.multiplayer-hlapi.Runtime.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

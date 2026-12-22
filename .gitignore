@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+*.blend1
+tests/.profile-*/
+tests/TestDriver/bin/
+tests/TestDriver/obj/
+tests/.compatdata/
