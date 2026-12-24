@@ -194,3 +194,7 @@ LAUNCHER=proton make test               # skip Steam's Proton setting and use th
 Results and screenshots land in `tests/.profile-<mode>/BepInEx/rbgtest/`.
 
 See [TESTING.md](TESTING.md) for what has not been tested yet, and [CONCEPT.md](CONCEPT.md) for planned features.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
